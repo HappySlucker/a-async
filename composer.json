@@ -1,0 +1,57 @@
+{
+  "name": "happyslucker/a-async",
+  "description": "High-performance parallel processing & async library for PHP.",
+  "version": "1.0.0",
+  "type": "library",
+  "keywords": [
+    "parallel",
+    "multiprocessing",
+    "async",
+    "concurrent",
+    "process",
+    "pcntl",
+    "promise",
+    "worker",
+    "pool",
+    "performance",
+    "http",
+    "Fibers",
+    "Sockets"
+  ],
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "ext-pcntl": "*",
+    "ext-posix": "*",
+    "ext-curl": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0",
+    "phpstan/phpstan": "^2.1",
+    "friendsofphp/php-cs-fixer": "^3.93"
+  },
+  "autoload": {
+    "psr-4": {
+      "HappySlucker\\AAsync\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "HappySlucker\\AAsync\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "cs-check": "php-cs-fixer fix --dry-run --diff",
+    "cs-fix": "php-cs-fixer fix",
+
+    "stan": "phpstan analyse",
+
+    "lint": [
+      "@cs-check",
+      "@stan"
+    ],
+
+    "test": "vendor/bin/phpunit"
+  },
+  "minimum-stability": "stable"
+}
